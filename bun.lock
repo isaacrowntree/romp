@@ -29,7 +29,9 @@
       "peerDependencies": {
         "@motion-canvas/2d": ">=3.0.0",
         "@motion-canvas/core": ">=3.0.0",
+        "@remotion/bundler": ">=4",
         "@remotion/player": ">=4",
+        "@remotion/renderer": ">=4",
         "@theatre/core": ">=0.6.0",
         "esbuild": ">=0.20.0",
         "lottie-web": ">=5.7.0",
@@ -42,7 +44,9 @@
       "optionalPeers": [
         "@motion-canvas/2d",
         "@motion-canvas/core",
+        "@remotion/bundler",
         "@remotion/player",
+        "@remotion/renderer",
         "@theatre/core",
         "esbuild",
         "lottie-web",

@@ -3,6 +3,40 @@
 All notable changes to this project are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 
+## [0.16.0] — 2026-12-12
+
+The voices and grooves of a Latin dance-fitness class, all synthesised, for
+a soundtrack that feels like a busy studio night. Each voice was rendered
+alone and measured against the range its real instrument sits in (spectral
+centroid and band shares, attack and decay, no clipping or DC, loudness
+beside the kick and shaker): `node scripts/measure-voices.mjs`. The pattern
+demos were compared with genre-box's Reggaeton, Cumbia, House, Konpa and
+Salsa rhythm sections, octave band by octave band.
+
+### Added
+- `Instruments`: `snare` (the dembow snare), `clap`, `hat` (closed, or
+  `open`), `conga` (`stroke` open / slap / mute; `drum` quinto / conga /
+  tumba), `guira` (a filtered-noise scrape; long on the beat, short between),
+  `timbale` (`drum` high / low; `stroke` head / rim / paila) and
+  `timbaleFill(t, dur, out)`, `tambora` (`stroke` open / mute / stick / rim),
+  `brass` (a section stab on a note or a chord; `fall` for a fall-off),
+  `whistle`, `synthBass` (sub + filtered saw; `sub`, `bright`, `glide`) and
+  `pad` (a note or a chord; `attack`, `release`, `bright`).
+- `romp/audio` patterns, written as plain voice calls on a 16th grid between
+  `from` and `to` (through `at`), so `listen()` hears every hit and
+  `crossfadeBed` joins them: `dembow` (~96 BPM), `merengue` (~128: güira
+  16ths, tambora, two-step bass), `cumbia` (~100), `latinHouse` (~124) and
+  `build` (a snare roll and riser into a drop with a whistle and a brass
+  stab). Each takes `bpm`, `origin` (one grid across sections), `chords`
+  (one per bar: `"Dm Bb F C"`), `layers` (drums, perc, bass, pad, brass),
+  `level` and `seed`, and returns its grid (`beat`, `step`, `bar`, `bars`)
+  with `chordAt(t)` and `harmony(t)` for `s.harmony`. `chord(name)` voices
+  a chord by name.
+- `listen()` knows the new voices' levels and lengths; a `brass` or `pad`
+  chord records its first note as `midi`; a `timbaleFill` is a swell.
+- `examples/patterns.ts`: a 30-second demo of each pattern for `romp sound`.
+- `scripts/measure-voices.mjs`: the per-voice measures, exit 1 on a miss.
+
 ## [0.15.0] — 2026-11-20
 
 ### Changed

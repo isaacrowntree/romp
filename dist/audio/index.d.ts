@@ -5,6 +5,7 @@ export { wavBase64 } from "./wav.js";
 export * from "./mix.js";
 export { listen, Score, type ScoreEvent, type ScoreFilter, type ListenOptions } from "./score.js";
 export { crossfadeBed, type BedSection, type BedOptions } from "./bed.js";
+export { dembow, merengue, cumbia, latinHouse, build, chord, type Pattern, type PatternOptions, type PatternBus, type BuildOptions, type Layer, type Chord } from "./patterns.js";
 export { readWav, dropouts, rmsWindows, formatDropouts, type PcmAudio, type Dropout, type DropoutOptions } from "./gaps.js";
 import type { Schedule, RenderOptions } from "./mix.js";
 /**

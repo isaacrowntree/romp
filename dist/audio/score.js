@@ -19,19 +19,22 @@ const VEL = {
     pluck: 0.5, kick: 0.55, shaker: 0.06, rhodes: 0.14, piano: 0.18, upright: 0.32, rim: 0.1, brush: 0.05,
     marker: 0.07, bell: 0.2, marimba: 0.3, flap: 0.12, whoosh: 0.25, tap: 0.28, splash: 0.3, ignite: 0.3, crackle: 0.12,
     crickets: 0.03, surf: 0.05, wind: 0.04, hum: 0.03, birds: 0.03, gullCall: 0.05, riser: 0.18, thump: 0.4, click: 0.18, engine: 0.12,
+    snare: 0.3, clap: 0.3, hat: 0.1, conga: 0.25, guira: 0.07, timbale: 0.22, timbaleFill: 0.22, tambora: 0.3, brass: 0.16, whistle: 0.08,
+    synthBass: 0.3, pad: 0.08,
 };
 const RING = {
     kick: 0.2, shaker: 0.07, rim: 0.03, brush: 0.22, tap: 0.03, click: 0.015, thump: 0.4, tock: 0.25, pip: 0.06, plop: 0.1,
     boing: 0.3, beep: 0.2, ding: 0.9, marimba: 0.9, bell: 1.8, pluck: 1.6, rhodes: 1.6, piano: 2.2, upright: 1, flap: 0.1,
     splash: 0.3, ignite: 0.6, gullCall: 0.4, slurp: 0.55, swish: 0.2,
+    snare: 0.12, clap: 0.15, hat: 0.05, conga: 0.3, guira: 0.06, timbale: 0.4, tambora: 0.3, brass: 0.18, whistle: 0.28, synthBass: 0.4, pad: 2,
 };
 /** a hit's attack, s (the synth's envelopes take about this long) */
 const ATTACK = 0.005;
 /** voices whose numbers are (t0, t1): beds */
 const BEDS = new Set(["crackle", "crickets", "bed", "surf", "wind", "hum", "birds"]);
 /** voices whose second number is a length: swells (and babble/marker, steady) */
-const SWELLS = { whoosh: 0.6, riser: 0.97, engine: 0.5 };
-const LENGTHS = new Set(["whoosh", "riser", "engine", "marker", "babble", "scribble"]);
+const SWELLS = { whoosh: 0.6, riser: 0.97, engine: 0.5, timbaleFill: 0.95 };
+const LENGTHS = new Set(["whoosh", "riser", "engine", "marker", "babble", "scribble", "timbaleFill"]);
 /** Synth / Instruments plumbing: never a voice */
 const PLUMBING = new Set(["constructor", "gain", "pan", "filter", "noiseSrc", "env", "fit", "reverb", "wrapVoices"]);
 /** A silent AudioContext: every node accepts every call and does nothing, so a schedule runs anywhere (node, a worker, a Remotion render). */
@@ -128,11 +131,18 @@ export function listen(schedule, opts = {}) {
                 ev.peakAt = num(o.peakAt) ?? num(o.passAt) ?? SWELLS[voice];
         }
         else {
+            const chord = (k > 0 ? args.slice(1, k) : []).find((a) => Array.isArray(a) && typeof a[0] === "number");
             if (nums.length)
                 ev.midi = nums[0];
+            else if (chord)
+                ev.midi = chord[0];
             if (voice === "tock")
                 ev.midi = num(o.note) ?? 74;
-            ev.end = t + (num(o.dur) ?? RING[voice] ?? 0.3);
+            ev.end = t + (num(o.dur) || RING[voice] || 0.3);
+            if (voice === "hat" && o.open && !num(o.dur))
+                ev.end = t + 0.36;
+            if (voice === "pad")
+                ev.end += num(o.release) ?? 0.8;
         }
         events.push(ev);
     };

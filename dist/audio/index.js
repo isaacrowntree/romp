@@ -5,6 +5,7 @@ export { wavBase64 } from "./wav.js";
 export * from "./mix.js";
 export { listen, Score } from "./score.js";
 export { crossfadeBed } from "./bed.js";
+export { dembow, merengue, cumbia, latinHouse, build, chord } from "./patterns.js";
 export { readWav, dropouts, rmsWindows, formatDropouts } from "./gaps.js";
 import { keyOf } from "../pipeline/key.js";
 /**

@@ -11,7 +11,7 @@ export interface ScoreEvent {
     bus: string;
     /** its level (the voice's `vel`, or its default) */
     vel: number;
-    /** the note, for tonal voices (marimba, bell, pluck, rhodes, piano, upright, tock) */
+    /** the note, for tonal voices (marimba, bell, pluck, rhodes, piano, upright, tock, synthBass; a brass or pad chord's first note) */
     midi?: number;
     /** "hit": attacks then decays; "swell": rises to a peak and falls (whoosh, riser); "bed": steady from t to end (crackle, surf) */
     shape: "hit" | "swell" | "bed";

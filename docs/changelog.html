@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..800&display=swap" />
     <link rel="stylesheet" href="style.css?v=74e241cc" />
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"romp","description":"Physics-baked character motion, a motion check and synthesised sound for videos made in code — Remotion, three.js or any seek(t) page, played live or rendered frame by frame.","url":"https://isaacrowntree.com/romp/","codeRepository":"https://github.com/isaacrowntree/romp","programmingLanguage":"TypeScript","license":"https://opensource.org/licenses/MIT","version":"0.15.0","author":{"@type":"Person","name":"Isaac Rowntree","url":"https://isaacrowntree.com/"},"keywords":"animation, motion, physics, box2d, planck, remotion, three.js, video, motion-graphics, squash-and-stretch, web-audio, synthesis, sound-design, mascot, character-animation, deterministic, motion-check, particles, confetti, lottie, theatre.js, motion-canvas, audio-reactive, captions, subtitles, safe-area, text-timing"}
+      {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"romp","description":"Physics-baked character motion, a motion check and synthesised sound for videos made in code — Remotion, three.js or any seek(t) page, played live or rendered frame by frame.","url":"https://isaacrowntree.com/romp/","codeRepository":"https://github.com/isaacrowntree/romp","programmingLanguage":"TypeScript","license":"https://opensource.org/licenses/MIT","version":"0.16.0","author":{"@type":"Person","name":"Isaac Rowntree","url":"https://isaacrowntree.com/"},"keywords":"animation, motion, physics, box2d, planck, remotion, three.js, video, motion-graphics, squash-and-stretch, web-audio, synthesis, sound-design, mascot, character-animation, deterministic, motion-check, particles, confetti, lottie, theatre.js, motion-canvas, audio-reactive, captions, subtitles, safe-area, text-timing"}
     </script>
   </head>
   <body>
@@ -44,6 +44,16 @@
     <main id="main"><div class="shell">
 <section class="hero"><h1>Changelog</h1><p class="hero__lede">Every release, newest first. Versions follow SemVer.</p></section>
 <div class="prose changelog"><p>All notable changes to this project are documented here. Format follows <a href="https://keepachangelog.com/">Keep a Changelog</a>; versions follow <a href="https://semver.org/">SemVer</a>.</p>
+<h2 id="0-16-0-2026-12-12">[0.16.0] — 2026-12-12</h2>
+<p>The voices and grooves of a Latin dance-fitness class, all synthesised, for a soundtrack that feels like a busy studio night. Each voice was rendered alone and measured against the range its real instrument sits in (spectral centroid and band shares, attack and decay, no clipping or DC, loudness beside the kick and shaker): <code>node scripts/measure-voices.mjs</code>. The pattern demos were compared with genre-box's Reggaeton, Cumbia, House, Konpa and Salsa rhythm sections, octave band by octave band.</p>
+<h3 id="added">Added</h3>
+<ul>
+<li><code>Instruments</code>: <code>snare</code> (the dembow snare), <code>clap</code>, <code>hat</code> (closed, or <code>open</code>), <code>conga</code> (<code>stroke</code> open / slap / mute; <code>drum</code> quinto / conga / tumba), <code>guira</code> (a filtered-noise scrape; long on the beat, short between), <code>timbale</code> (<code>drum</code> high / low; <code>stroke</code> head / rim / paila) and <code>timbaleFill(t, dur, out)</code>, <code>tambora</code> (<code>stroke</code> open / mute / stick / rim), <code>brass</code> (a section stab on a note or a chord; <code>fall</code> for a fall-off), <code>whistle</code>, <code>synthBass</code> (sub + filtered saw; <code>sub</code>, <code>bright</code>, <code>glide</code>) and <code>pad</code> (a note or a chord; <code>attack</code>, <code>release</code>, <code>bright</code>).</li>
+<li><code>romp/audio</code> patterns, written as plain voice calls on a 16th grid between <code>from</code> and <code>to</code> (through <code>at</code>), so <code>listen()</code> hears every hit and <code>crossfadeBed</code> joins them: <code>dembow</code> (~96 BPM), <code>merengue</code> (~128: güira 16ths, tambora, two-step bass), <code>cumbia</code> (~100), <code>latinHouse</code> (~124) and <code>build</code> (a snare roll and riser into a drop with a whistle and a brass stab). Each takes <code>bpm</code>, <code>origin</code> (one grid across sections), <code>chords</code> (one per bar: <code>"Dm Bb F C"</code>), <code>layers</code> (drums, perc, bass, pad, brass), <code>level</code> and <code>seed</code>, and returns its grid (<code>beat</code>, <code>step</code>, <code>bar</code>, <code>bars</code>) with <code>chordAt(t)</code> and <code>harmony(t)</code> for <code>s.harmony</code>. <code>chord(name)</code> voices a chord by name.</li>
+<li><code>listen()</code> knows the new voices' levels and lengths; a <code>brass</code> or <code>pad</code> chord records its first note as <code>midi</code>; a <code>timbaleFill</code> is a swell.</li>
+<li><code>examples/patterns.ts</code>: a 30-second demo of each pattern for <code>romp sound</code>.</li>
+<li><code>scripts/measure-voices.mjs</code>: the per-voice measures, exit 1 on a miss.</li>
+</ul>
 <h2 id="0-15-0-2026-11-20">[0.15.0] — 2026-11-20</h2>
 <h3 id="changed">Changed</h3>
 <ul>
@@ -293,6 +303,6 @@
 <li>Live demo page in <code>docs/</code> and a generated hero GIF.</li>
 </ul></div>
     </div></main>
-    <footer class="foot"><div class="shell">romp 0.15.0 · MIT · <a href="https://github.com/isaacrowntree/romp">github.com/isaacrowntree/romp</a> · by <a href="https://isaacrowntree.com/">Isaac Rowntree</a></div></footer>
+    <footer class="foot"><div class="shell">romp 0.16.0 · MIT · <a href="https://github.com/isaacrowntree/romp">github.com/isaacrowntree/romp</a> · by <a href="https://isaacrowntree.com/">Isaac Rowntree</a></div></footer>
   </body>
 </html>

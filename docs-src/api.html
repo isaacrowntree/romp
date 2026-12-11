@@ -165,7 +165,19 @@ boxGap(a, b): px                                          // the distance betwee
 <h3 data-export="Synth" id="Synth">Synth</h3>
 <p>The voices, on an (Offline)AudioContext, deterministic: <code>marimba</code>, <code>bell</code>, <code>marker</code>, <code>rim</code>, <code>flap</code>, <code>whoosh</code>, <code>tap</code>, <code>splash</code>, <code>ignite</code>, <code>crackle</code>, <code>crickets</code>, <code>surf</code>, <code>wind</code>, <code>hum</code>, <code>birds</code>, <code>riser</code>, <code>thump</code>, <code>click</code>, <code>engine</code>, <code>reverb</code>; set <code>s.harmony = (t) =&gt; Set&lt;pitchClass&gt;</code> to keep tonal effects in key.</p>
 <h3 data-export="Instruments" id="Instruments">Instruments</h3>
-<pre class="sig"><code>new Instruments(synth): pluck · kick · shaker · rhodes · piano · upright · rim · brush</code></pre>
+<pre class="sig"><code>new Instruments(synth): pluck · kick · shaker · rhodes · piano · upright · rim · brush
+  snare(t, out, { vel?, tone?, snap?, pan?, seed? })      clap(t, out, { vel?, pan?, seed? })
+  hat(t, out, { vel?, open?, dur?, pan?, seed? })
+  conga(t, out, { vel?, stroke?: "open" | "slap" | "mute", drum?: "quinto" | "conga" | "tumba", pan?, seed? })
+  guira(t, out, { vel?, dur?, pan?, seed? })               // long on the beat (~0.12 s), short between (~0.04 s)
+  timbale(t, out, { vel?, drum?: "high" | "low", stroke?: "head" | "rim" | "paila", pan?, seed? })
+  timbaleFill(t, dur, out, { vel?, notes?: 8, pan?, seed? })
+  tambora(t, out, { vel?, stroke?: "open" | "mute" | "stick" | "rim", pan?, seed? })
+  brass(t, midi | midi[], out, { vel?, dur?, bright?, fall?, pan?, seed? })
+  whistle(t, out, { vel?, dur?, f?: 3000, trill?, pan?, seed? })
+  synthBass(t, midi, out, { vel?, dur?, sub?, bright?, glide?, pan? })
+  pad(t, midi | midi[], out, { vel?, dur?, attack?, release?, bright?, pan?, seed? })</code></pre>
+<p>The Latin kit is measured, voice by voice, against the range its real instrument sits in: <code>node scripts/measure-voices.mjs</code>.</p>
 <h3 data-export="createMix" id="createMix">createMix</h3>
 <pre class="sig"><code>createMix(synth, { levels?, sends?, room? }): { master, music, drums, sfx, voice }</code></pre>
 <h3 data-export="renderOffline" id="renderOffline">renderOffline · renderWav</h3>
@@ -179,6 +191,17 @@ wavBase64(audioBuffer): string      LEAD = 1 / 30        // transients lead the 
 <h3 data-export="soundKey" id="soundKey">soundKey</h3>
 <pre class="sig"><code>soundKey(schedule, renderOptions, ...deps): hex     // deps: the data the schedule reads (a function's source doesn't show it)</code></pre>
 <p>With <code>cachedFile</code> from romp/pipeline, an unchanged soundtrack is reused; <code>romp sound --cache</code> keys by the whole bundled module.</p>
+<h3 data-export="dembow" id="dembow">dembow · merengue · cumbia · latinHouse · build</h3>
+<pre class="sig"><code>dembow(band, { drums, music }, { from, to, bpm?: 96, origin?, chords?: "Dm Bb F C", layers?, level?, seed?, at? }): Pattern
+merengue(band, bus, options): Pattern     // 128 BPM: güira 16ths, tambora, two-step bass
+cumbia(band, bus, options): Pattern       // 100 BPM: guacharaca, congas, root–fifth bass, pad
+latinHouse(band, bus, options): Pattern   // 124 BPM: four on the floor, congas, offbeat bass, a timbales fill every 8 bars
+build(band, bus, { …options, drop?: true, whistle?: true }): Pattern   // snare roll and riser into a drop at `to`
+Pattern: { bpm, beat, step, bar, bars, chordAt(t), harmony(t) }
+layers: { drums?, perc?, bass?, pad?, brass? }</code></pre>
+<p>Grooves for a dance-fitness class on the <code>Instruments</code> kit: plain voice calls on a 16th grid in [<code>from</code>, <code>to</code>), through <code>at</code>, so <code>listen()</code> records each hit and <code>crossfadeBed</code> joins sections. <code>origin</code> keeps sections on one grid; <code>harmony</code> goes to <code>s.harmony</code>.</p>
+<h3 data-export="chord" id="chord">chord</h3>
+<pre class="sig"><code>chord("Dm" | "G7" | "F^7" | "Bbm7" | …): { root, notes, pcs }     // voiced with its root between A3 and G#4</code></pre>
 <h3 data-export="crossfadeBed" id="crossfadeBed">crossfadeBed</h3>
 <pre class="sig"><code>crossfadeBed(synth, out, { from, to, write(out, t0, t1), level? }[], { fade?: 0.5 }): joins</code></pre>
 <p>One continuous bed: each section's end is stretched to the next one's start, each is written <code>fade / 2</code> past its joins, and an equal-power crossfade joins them.</p>

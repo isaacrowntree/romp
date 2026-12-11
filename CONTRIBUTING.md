@@ -47,7 +47,7 @@ test surface: open `docs/index.html`, play it with sound and run the motion chec
 | `bin/romp.mjs` | The CLI (`check`, `check --lottie`, `sound`) |
 | `examples/` | A Remotion composition for `romp check` and a schedule for `romp sound` |
 | `docs/` | The live demo page and the generated hero |
-| `scripts/` | Demo bundle and hero GIF generation |
+| `scripts/` | Demo bundle, hero GIF generation, and the voice measures (`measure-voices.mjs`) |
 
 ## Submitting
 

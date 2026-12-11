@@ -91,7 +91,7 @@ In Remotion, read by frame: `poseAt(body, useCurrentFrame())`.
 import { Instruments, type Schedule } from "romp/audio";
 
 export const schedule: Schedule = (s, bus, at) => {
-  const band = new Instruments(s);                        // pluck, kick, shaker, rhodes, piano, upright, rim, brush
+  const band = new Instruments(s);                        // pluck, kick, shaker, rhodes, piano, upright, rim, brush, and a Latin kit (below)
   for (let b = 0; b < 12; b++) {
     const t = at(b * 0.5); if (t == null) continue;        // at(): film time → context time (null = already played)
     band.kick(t, bus.drums);
@@ -104,6 +104,14 @@ export const schedule: Schedule = (s, bus, at) => {
 ```
 
 The mix (`createMix`) has music, drums, sfx and voice buses with a shared room, a 70 Hz high-pass, a low shelf and a glue compressor. `romp/audio/cartoon` adds `plop`, `boing`, `babble` (gibberish voices: `hero`, `squeaky`, `low`, `sleepy`, …, or your own `{ f0, swing, rate }`), `slurp`, `beep`, `ding`, `tock`, `pip`, `swish` and `scribble`. Set `s.harmony = (t) => pitchClassSet` and every tonal effect fits the chord sounding at that moment.
+
+For a dance-fitness class, `Instruments` also has `snare`, `clap`, `hat`, `conga` (open, slap, mute), `guira`, `timbale` and `timbaleFill`, `tambora`, `brass` (a section stab on a chord), `whistle`, `synthBass` and `pad`, and romp/audio plays them as grooves: `dembow` (~96 BPM), `merengue` (~128), `cumbia` (~100), `latinHouse` (~124) and `build` (a riser into a drop). Each writes plain voice calls between `from` and `to`, so `listen()` hears every hit and `crossfadeBed` joins sections:
+
+```ts
+const groove = dembow(band, bus, { from: 4, to: 20, at, layers: { brass: false } }); // drums, perc, bass, pad, brass
+s.harmony = groove.harmony;                                // tonal effects in the groove's chords
+build(band, bus, { from: 20, to: 27.7, origin: 4, at });   // a snare roll and riser into a drop at 27.7
+```
 
 The rules worth keeping: **restraint** (only each beat's focal event gets a sound), **one family** (tonal effects on one voice, in the score's key), **transients lead the picture by about a frame**, **no identical repeats** (every voice takes a seed), and **keep the energy in 200 Hz–6 kHz** so it survives a phone speaker.
 
@@ -375,7 +383,7 @@ romp sound <module.ts> --out file.wav [--arg json] [--lufs -16] [--cache .romp/c
 | `romp/timing` | `readingTime`, `wordCount`, `captionTiming`, `timeline`, `captionAt` |
 | `romp/remotion` | `track`, `trackText`, `trackScreen`, `trackBurst`, `sceneSequence`, `renderPlan`, `captionTiming`, `captionAt`, `timeline`, `readingTime`, `collectDom`, `analyze` |
 | `romp/three` | `motionReport`, `screenBox`, `screenArea`, `opacityOf` |
-| `romp/audio` | `Synth`, `Instruments`, `createMix`, `renderOffline`, `renderWav`, `playLive`, `listen`, `Score`, `fitTo`, `wavBase64`, `LEAD`, `crossfadeBed`, `dropouts`, `readWav`, `rmsWindows`, `formatDropouts` |
+| `romp/audio` | `Synth`, `Instruments`, `createMix`, `renderOffline`, `renderWav`, `playLive`, `listen`, `Score`, `fitTo`, `wavBase64`, `LEAD`, `crossfadeBed`, `dropouts`, `readWav`, `rmsWindows`, `formatDropouts`, `dembow`, `merengue`, `cumbia`, `latinHouse`, `build`, `chord` |
 | `romp/audio/cartoon` | `cartoon`, `VOICES` |
 | `romp/particles` | `Emitter`, `particlesAt`, `confetti`, `sparks`, `snow`, `fountain`, `particleStyle`, `drawParticles`, `particleBox`, `particleBounds`, `particleSample`, `hash01` |
 | `romp/theatre` | `seekSequence`, `followSequence`, `objectSample`, `objectsRow`, `theatreFrames`, `theatreReport` |
