@@ -54,6 +54,7 @@
   <a href="#check">The motion check</a><br>
   <a href="#text">Text on screen: the text rules and timing</a><br>
   <a href="#dropouts">The soundtrack: dropouts and one bed</a><br>
+  <a href="#scoring">Scoring a product film</a><br>
   <a href="#pipeline">The render pipeline: sheets, scene renders, sound cache, plan lint</a><br>
   <a href="#timelines">Other timelines: Lottie, Theatre.js, Motion Canvas</a>
 </nav>
@@ -351,6 +352,19 @@ crossfadeBed(s, bus.music, [
   { from: 0, to: 12.4, write: (out, t0, t1) =&gt; groove(s, out, t0, t1) },
   { from: 12.4, to: 40, write: (out, t0, t1) =&gt; pads(s, out, t0, t1) },
 ], { fade: 0.6 });</code></pre>
+
+<h2 id="scoring">Scoring a product film</h2>
+<p>What the music guides agree on, and what three scores for one sales film (SessionHQ, December 2026) taught.</p>
+<p><strong>What the guides say.</strong> Match the music to the product's personality rather than reaching for a default upbeat bed: playful says "easy to use", a jazzy or funky feel keeps software from seeming tedious. Keep it instrumental, mid-tempo (one guide says 90–115&nbsp;BPM) and steady. Nothing should compete with the words: no vocals over narration, no thudding bass or solo under an explanation, and the music 20–25&nbsp;dB under a voiceover. Change the music where the product changes. Stock libraries are the reason demo music sounds generic: one popular SaaS track turned up in more than 4,000 public videos. An original score has no licence or reuse problem. Most of these guides are written by music vendors, so treat their numbers as examples.</p>
+<p><strong>What the scores taught.</strong></p>
+<ul>
+<li><strong>One thread, not a genre per scene.</strong> A score that changed genre at every scene read as stilted. One tune and one groove from the first frame to the end card, with the scenes changing the orchestration, joined across a bar at each cut, holds the film together.</li>
+<li><strong>With no narrator, the music carries the mood.</strong> A captioned film leans on the music more than the guides assume, which argues for character over blandness. Thin the band and drop the tune under dense captions; bring it back where the picture breathes.</li>
+<li><strong>Know what reads as "elevator".</strong> A soft pad on every chord, the tune on vibes doubled by a flute, brushes, a big room and perfectly even timing make a tasteful bossa nova sound like lounge music. Taking those out is most of the fix.</li>
+<li><strong>Two ways out of lounge, same tune and chords.</strong> Retro: samba-jazz (a punchy piano on the tune, a horn section, ganzá sixteenths, a surdo on the off-beat, congas). Modern: nu-bossa in Thievery Corporation's style (a downtempo kick and snare at ~98&nbsp;BPM with swung sixteenth hats, a dub sub bass, the guitar's clave in sixteenths, dub echo on the snare and a muted trumpet, the tune on a Rhodes, a little vinyl crackle).</li>
+<li><strong>Sync the hits, not the bed.</strong> The bed keeps the grid; the effects (a stab on each success screen, a fill on each wipe, the wordmark on the tune's first downbeat, the last chord on the end card's) are what make it feel scored.</li>
+</ul>
+<p>Sources: <a href="https://www.epidemicsound.com/blog/part-one-a-guide-to-picking-the-best-music-for-explainer-videos/">Epidemic Sound</a>, <a href="https://www.storyblocks.com/resources/blog/the-best-music-tracks-for-explainer-videos">Storyblocks</a>, <a href="https://www.foximusic.com/blog/explainer-video-music-background/">Foxi Music</a>, <a href="https://wyzowl.com/explainer-video-music/">Wyzowl</a>, <a href="https://www.yansmedia.com/blog/how-choose-best-music-for-explainer-videos">Yans Media</a>, <a href="https://www.soundverse.ai/blog/article/ai-music-for-saas-product-videos-1359">Soundverse</a>, <a href="https://goconsensus.com/blog/choosing-demo-music">Consensus</a>, <a href="https://www.vidyard.com/blog/background-music-for-video/">Vidyard</a>.</p>
 
 <h2 id="pipeline">The render pipeline: sheets, scene renders, a sound cache and a plan lint</h2>
 <p>Most of the time spent on a film made in code goes on full renders made only to look at it. <code>romp/pipeline</code> (framework-free) and <code>romp/remotion/render</code> (the thin Remotion binding; install <code>@remotion/renderer</code> and <code>@remotion/bundler</code>) cut that down. The commands read <code>romp.render.ts</code> unless given another config:</p>

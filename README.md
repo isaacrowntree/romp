@@ -306,6 +306,21 @@ bunx romp check check.tsx --audio public/sound/mix.wav  # both; either fails the
 
 `crossfadeBed(synth, bus.music, sections, { fade: 0.5 })` writes the music as one bed: each section's end is stretched to the next one's start, each is written a little past its joins, and an equal-power crossfade joins them.
 
+### Scoring a product film
+
+What the music guides agree on, and what three scores for one sales film (SessionHQ, December 2026) taught.
+
+**What the guides say.** Match the music to the product's personality rather than reaching for a default upbeat bed: playful says "easy to use", a jazzy or funky feel keeps software from seeming tedious. Keep it instrumental, mid-tempo (one guide says 90–115 BPM) and steady. Nothing should compete with the words: no vocals over narration, no thudding bass or solo under an explanation, and the music 20–25 dB under a voiceover. Change the music where the product changes (hits and lifts on feature reveals). Stock libraries are the reason demo music sounds generic: one popular SaaS track turned up in more than 4,000 public videos. An original score has no licence or reuse problem. Most of these guides are written by music vendors, so treat their numbers as examples.
+
+**What the scores taught.**
+- **One thread, not a genre per scene.** A score that changed genre at every scene read as stilted. One tune and one groove from the first frame to the end card, with the scenes changing the orchestration (who plays, how loud), joined across a bar at each cut, holds the film together.
+- **With no narrator, the music carries the mood.** The guides assume a voiceover. A captioned film leans on the music more, which argues for character over blandness. Thin the band and drop the tune under dense captions, then bring it back where the picture breathes.
+- **Know what reads as "elevator".** A soft Rhodes or synth pad on every chord, the tune on vibes doubled by a flute, brushes, a big room and perfectly even timing make a tasteful bossa nova sound like lounge music. Taking those out is most of the fix.
+- **Two ways out of lounge, same tune and chords.** Retro: samba-jazz (a punchy piano on the tune, a horn section, ganzá sixteenths, a surdo on the off-beat, congas). Modern: nu-bossa in Thievery Corporation's style (a downtempo kick and snare at ~98 BPM with swung sixteenth hats, a dub sub bass, the nylon guitar's clave in sixteenths, dub echo on the snare and a muted trumpet, the tune on a Rhodes, a little vinyl crackle). Both keep the guitar and the harmony, so the film still sounds like itself.
+- **Sync the hits, not the bed.** The bed keeps the grid; the effects (a stab on each success screen, a fill on each wipe, the wordmark on the tune's first downbeat, the last chord on the end card's) are what make it feel scored.
+
+Sources: [Epidemic Sound](https://www.epidemicsound.com/blog/part-one-a-guide-to-picking-the-best-music-for-explainer-videos/), [Storyblocks](https://www.storyblocks.com/resources/blog/the-best-music-tracks-for-explainer-videos), [Foxi Music](https://www.foximusic.com/blog/explainer-video-music-background/), [Wyzowl](https://wyzowl.com/explainer-video-music/), [Yans Media](https://www.yansmedia.com/blog/how-choose-best-music-for-explainer-videos), [Soundverse](https://www.soundverse.ai/blog/article/ai-music-for-saas-product-videos-1359), [Consensus](https://goconsensus.com/blog/choosing-demo-music), [Vidyard](https://www.vidyard.com/blog/background-music-for-video/).
+
 ### The render pipeline: sheets, scene renders, a sound cache and a plan lint
 
 Most of the time spent on a film made in code isn't the check: it's full renders to look at it. `romp/pipeline` (framework-free) and `romp/remotion/render` (the thin Remotion binding, needing `@remotion/renderer` and `@remotion/bundler` in your project) cut that down. Each command reads a config, `romp.render.ts` by default:
